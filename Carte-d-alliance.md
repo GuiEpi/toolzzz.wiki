@@ -35,9 +35,11 @@ La carte est interactive (basée sur Highcharts) :
 
 Sous les boutons, un bloc de filtres permet de choisir qui apparaît sur la carte. Chaque section est repliée par défaut, clique sur _Afficher la liste_ pour la déplier. Le titre d'une section indique combien d'entrées y sont masquées, pour qu'un filtre actif reste visible même section fermée.
 
-- **Grades affichés** — une case par grade de l'alliance, avec le nombre de membres concernés. Décoche un grade pour retirer tous ses membres de la carte. Pratique pour ne garder que les passeurs, ou pour sortir les VIP d'une carte qui sert à préparer une attaque. Les grades les plus portés sont en tête de liste. Un grade long est raccourci pour garder les cases alignées, son libellé complet reste visible au survol. Si chaque membre a un grade différent, Toolzzz te renvoie vers la liste des joueurs, plus adaptée.
+- **Grades affichés** — une case par grade de l'alliance, avec le nombre de membres concernés. Décoche un grade pour décocher tous ses membres dans la liste des joueurs, recoche-le pour les remettre. Pratique pour ne garder que les passeurs, ou pour sortir les VIP d'une carte qui sert à préparer une attaque. Les grades les plus portés sont en tête de liste. Un grade long est raccourci pour garder les cases alignées, son libellé complet reste visible au survol. Si chaque membre a un grade différent, Toolzzz te renvoie vers la liste des joueurs, plus adaptée.
 - **Rangs SDC affichés** — même principe, sur les rangs saisis dans le [SDC](SDC-Infos-membres). Cette section n'apparaît que si ton alliance en utilise. Un membre sans rang saisi n'est jamais masqué par ce filtre.
 - **Joueurs** — la liste complète des membres, pour cocher ou décocher un joueur en particulier. Les liens _Tout cocher_ et _Tout décocher_ font le tri en un clic.
+
+Les trois sections restent synchronisées : c'est la liste des joueurs qui décide qui est affiché, et une case de grade ou de rang reflète l'état de ses membres. Elle est cochée s'ils sont tous affichés, décochée si aucun ne l'est, et en état partiel (un tiret) si seule une partie l'est, par exemple quand tu as décoché un seul passeur.
 
 Le titre de la carte rappelle combien de membres sont affichés sur l'effectif total, et l'export pour le forum reprend exactement la même sélection.
 
@@ -51,8 +53,6 @@ Sous la carte, la section **Chaîne entre plus proches voisins** calcule l'ordre
 - **Ordre** — _Le plus court_ calcule la chaîne. _SDC (rang puis priorité)_ suit plutôt les rangs et priorités saisis par les chefs dans le [SDC](SDC-Infos-membres) : rangs par ordre alphabétique, puis priorités décroissantes (la priorité 1 est le bout de la chaîne), et les membres sans priorité (chasseurs…) à la fin. Pratique pour vérifier qu'une chaîne prévue colle aux positions, et comparer son temps cumulé à celui de la chaîne calculée. Cette option n'est disponible que si des rangs ont été saisis.
 - **Tracer sur la carte** — relie les membres dans l'ordre de la chaîne et numérote les points. Les liens habituels entre voisins sont masqués tant que la chaîne est tracée.
 - **Tableau** — pour chaque étape, le joueur (avec son rang SDC et sa priorité s'il en a), sa position, à qui il envoie et le temps de trajet, avec le temps cumulé et la plus longue étape.
-- **Copier pour le forum** — copie la chaîne, une étape par ligne.
-- **Numéroter dans le SDC** (chefs uniquement) — écrit la place de chacun dans la chaîne affichée comme priorité de sa fiche SDC, rang par rang en partant de la fin : le dernier passeur de la chaîne devient Passeur 1, celui d'avant Passeur 2, etc. Par exemple, ne coche que les passeurs, laisse _Le plus court_, puis numérote. Le rang n'est pas modifié, les membres sans rang SDC sont ignorés, et une confirmation liste les fiches qui vont changer avant d'écrire quoi que ce soit.
 
 Les temps sont ceux du jeu **sans amélioration de Vitesse d'attaque**, puisque chaque membre envoie avec son propre niveau. L'ordre, le départ et le tracé sont mémorisés par alliance et par serveur.
 

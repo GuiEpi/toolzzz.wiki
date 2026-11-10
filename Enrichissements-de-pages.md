@@ -9,18 +9,18 @@ Sur la page de la Reine (où tu lances tes pontes) :
 - Une colonne **Terminé le** est ajoutée au tableau des pondes en cours, affichant la **date et l'heure exacte de fin** de chaque pond (au lieu du compteur relatif natif).
 - Au clic sur l'icône d'une unité, ses **stats avec bonus de recherche** s'affichent (vie ajustée Bouclier, dégâts attaque/défense ajustés Armes).
 - Les inputs et le slider du formulaire de ponte sont **corrigés** pour les comptes non-C+ (chez qui le natif est buggé).
-- Le nombre de chaque unité compte **toute ton armée**, y compris les troupes parties en chasse ou en attaque, à condition qu'elles aient été lancées depuis ce navigateur avec Toolzzz.
+- Le nombre de chaque unité compte **toute ton armée**, y compris les troupes parties en chasse ou en attaque, à condition qu'elles aient été lancées depuis ce navigateur avec Toolzzz. Le nombre d'ouvrières compte aussi celles parties avec tes convois en cours, que le jeu retire de l'entête le temps du trajet : Toolzzz les retrouve sur la page Convois, quel que soit le navigateur d'où le convoi est parti. Un convoi que tu reçois ne te prend aucune ouvrière.
 
 > ![Slider de ponte corrigé pour non-C+](assets/wiki/reine-slider-compte-plus-like.png)
 
 ## Construction
 
-- **Délai avant d'avoir les ressources** (sans Compte+, qui l'affiche déjà) : sous le coût d'une construction trop chère, une jauge par ressource manquante se remplit en direct, avec un compte à rebours et la date où tu pourras la lancer. Le calcul part de ta production du jour (le tooltip du terrain, dans l'encart en haut à gauche), c'est donc une estimation qui bouge avec ton terrain et ton armée. Si le coût dépasse ton entrepôt, Toolzzz l'indique ; si un prérequis manque, rien n'est affiché.
+- **Délai avant d'avoir les ressources** (sans Compte+, qui l'affiche déjà) : sous le coût d'une construction trop chère, une jauge par ressource manquante se remplit en direct, avec un compte à rebours et la date où tu pourras la lancer. Le calcul part de ta production du jour, champignonnière comprise et consommation de l'armée déduite (lue sur la page Ressources), c'est donc une estimation qui bouge avec ton terrain et ton armée. Si le coût dépasse ton entrepôt, Toolzzz l'indique ; si un prérequis manque, rien n'est affiché.
 - Les niveaux de construction sont sync vers `localStorage` à chaque visite de la page. Les [courbes de coûts](Courbes-de-couts) y sont aussi accessibles.
 
 ## Laboratoire
 
-- **Délai avant d'avoir les ressources** (sans Compte+, qui l'affiche déjà) : sous le coût d'une recherche trop chère, une jauge par ressource manquante se remplit en direct, avec un compte à rebours et la date où tu pourras la lancer. Le calcul part de ta production du jour (le tooltip du terrain, dans l'encart en haut à gauche), c'est donc une estimation qui bouge avec ton terrain et ton armée. Si le coût dépasse ton entrepôt, Toolzzz l'indique ; si un prérequis manque, rien n'est affiché.
+- **Délai avant d'avoir les ressources** (sans Compte+, qui l'affiche déjà) : sous le coût d'une recherche trop chère, une jauge par ressource manquante se remplit en direct, avec un compte à rebours et la date où tu pourras la lancer. Le calcul part de ta production du jour, champignonnière comprise et consommation de l'armée déduite (lue sur la page Ressources), c'est donc une estimation qui bouge avec ton terrain et ton armée. Si le coût dépasse ton entrepôt, Toolzzz l'indique ; si un prérequis manque, rien n'est affiché.
 - **Tooltip Bouclier** : au survol d'une recherche Bouclier, comparaison de la vie de l'AB actuelle vs celle au niveau supérieur — pour décider si la prochaine recherche en vaut le coup.
 - **Tooltip Armes** : pareil pour les recherches d'Armes, comparaison des pertes estimées avant et après upgrade.
 - Les niveaux de recherche sont sync vers `localStorage` à chaque visite de la page (utilisé par d'autres outils de l'extension).
@@ -79,7 +79,7 @@ C'est l'une des pages les plus enrichies par Toolzzz.
 
 ## Forum
 
-- Bouton **Préparer le forum pour un SDC** (Système de Commandement) : crée automatiquement les sections cachées `Toolzzz_Commande` et `Toolzzz_Membre` qui servent de stockage partagé pour les fonctionnalités d'utilitaire d'alliance. **Réservé aux chefs d'alliance**.
+- Bouton **Préparer le forum pour un SDC** (Système de Commandement) : crée automatiquement les sections cachées `Toolzzz_Commande`, `Toolzzz_Membre` et `Toolzzz_Flood` qui servent de stockage partagé pour les fonctionnalités d'utilitaire d'alliance. **Réservé aux chefs d'alliance**.
 - Dans la section `Toolzzz_Commande`, les chefs disposent d'un **sélecteur pour changer l'état des commandes** (validation de la file du SDC) — voir [SDC — Commandes de ressources](SDC-Commandes-de-ressources).
 - Voir [Boîte Paramètres → Utilitaire](Boite-Parametres#onglet-utilitaire) pour le contexte.
 
@@ -106,7 +106,7 @@ C'est l'une des pages les plus enrichies par Toolzzz.
 
 - L'onglet **Carte** dans le menu d'alliance.
 - L'onglet **Coûts** dans le menu colonie.
-- **Tooltip enrichi** sur le bandeau de ressources Nourriture / Matériaux : capacité maximale et place libre au survol.
+- **Tooltip enrichi** sur le bandeau de ressources Nourriture / Matériaux : capacité maximale, place libre, production du jour et **date à laquelle l'entrepôt sera plein**, à la seconde près (l'heure du retour des ouvrières qui le remplira). Pratique pour ne pas recevoir un convoi dans un entrepôt déjà plein. Si la production est négative, par exemple quand l'armée mange plus que la récolte, c'est la date à laquelle le stock sera vide qui s'affiche. La production compte la champignonnière et la consommation de l'armée.
 
 > ![Tooltip enrichi sur le bandeau de ressources](assets/wiki/custom-tooltip-boite-infos.png)
 
